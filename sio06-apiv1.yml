@@ -34,6 +34,8 @@ paths:
     $ref: "./core/paths/key.yml"
   /firmware:
     $ref: "./core/paths/firmware.yml"
+  /coredump:
+    $ref: "./core/paths/coredump.yml"
   /hardware:
     $ref: "./vehicle_wakeup_unit/paths/hardware.yml"
   /restart:
