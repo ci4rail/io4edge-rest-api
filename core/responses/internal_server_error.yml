@@ -7,8 +7,8 @@ content:
         - type: object
           properties:
             code:
-              example: "gen-0001"
+              example: "gen-0002"
               type: string
             message:
-              example: "out of memory"
+              example: "error reading request content"
               type: string

@@ -12,7 +12,7 @@ get:
       will cause the connection to be closed. Fragments of a fragmented message are
       written to the UART one by one, without reassembly.
     - There is no flow control. Data that doesn't fit into the UART transmit buffer
-      (8192 bytes) is dropped and counted in the `send_bytes_dropped_total` metric.
+      (about 16 KB) is dropped and counted in the `send_bytes_dropped_total` metric.
       Use `GET /{com-port}/ws-v2` for flow-controlled, gap-free streaming to the UART.
     - Bytes received from the UART are forwarded to the websocket client as binary
       messages of up to 1024 bytes. Message boundaries are not preserved; data may be

@@ -20,7 +20,7 @@ get:
     |---|---|---|
     | TX | `0x01` `seq:u16` `data[0..2048]` | host → device |
     | TX_DONE | `0x02` `seq:u16` | device → host |
-    | RX | `0x03` `data[1..2048]` | device → host |
+    | RX | `0x03` `data[1..1024]` | device → host |
     | ERROR | `0x04` `seq:u16` `code:u8` | device → host |
 
     - **TX**: data to write to the UART. `seq` is chosen by the host and only echoed by the
@@ -49,7 +49,7 @@ get:
     - A frame larger than 2051 bytes (header + 2048 data bytes) closes the connection.
     - If the client disconnects while a TX is being written to the UART, the rest of that TX
       is discarded. Bytes already in the UART transmit buffer are still sent.
-    - The UART transmit buffer holds 8192 bytes. To stream without gaps, send the next TX as soon
+    - The UART transmit buffer holds about 16 KB. To stream without gaps, send the next TX as soon
       as the TX_DONE arrives, and avoid other HTTPS activity on the device (REST calls, new
       connections, failed logins) while streaming. The metric `tx_idle_starts_total` counts TX
       chunks that started while the UART transmitter was idle; a gap-free stream increases it by 1.

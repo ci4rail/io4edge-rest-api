@@ -48,8 +48,7 @@ paths:
         Device metrics:
 
         - `reset_count` - number of resets by reason. Besides the hardware reset reasons, application resets are
-          counted: `firmware-update`, `rest-command` (`/restart`), `factory-reset`, `console-command`, `core-command`,
-          `ethernet-fatal`.
+          counted: `firmware-update`, `rest-command` (`/restart`), `factory-reset`, `console-command`, `core-command`.
         - `free_heap_bytes` - free heap
         - `up_seconds` - uptime
 
@@ -87,7 +86,6 @@ paths:
                   reset_count{reason="factory-reset"} 0
                   reset_count{reason="console-command"} 0
                   reset_count{reason="core-command"} 0
-                  reset_count{reason="ethernet-fatal"} 0
                   # HELP free_heap_bytes Free heap (bytes)
                   # TYPE free_heap_bytes gauge
                   free_heap_bytes{} 61432
